@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Recognition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('https://images.unsplash.com/photo-1556742044-3c52d6e88c62') no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .dropdown-container {
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .dropdown-container label {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-right: 10px;
+      color: white;
+    }
+    
+    .dropdown-container select {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      background-color: #ffffff;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .dropdown-container select:hover {
+      background-color: #f0f0f0;
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 800px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    video, img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+      display: block;
+      margin-top: 20px;
+    }
+
+    .btns {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      width: 100%;
+    }
+
+    button, input[type="file"] {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #00ffe7;
+      color: black;
+      transition: 0.3s;
+      width: 80%;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    button:hover, input[type="file"]:hover {
+      background: #00cfc2;
+      transform: scale(1.03);
+    }
+
+    input[type="file"] {
+      background: white;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <!-- <a href="index.html" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a> -->
+  
+  <div class="container">
+    <h1><i class="fas fa-camera-retro"></i> Face Recognition</h1>
+
+    <!-- Video Section -->
+    <video id="camera" autoplay muted></video>
+    <div class="dropdown-container">
+      <label for="accuracy">Accuracy:</label>
+      <select id="accuracy" name="accuracy">
+        <option value="10">10%</option>
+        <option value="20">20%</option>
+        <option value="30">30%</option>
+        <option value="40">40%</option>
+        <option value="50">50%</option>
+        <option value="60">60%</option>
+        <option value="70">70%</option>
+        <!-- <option value="80">80%</option>
+        <option value="90">90%</option>
+        <option value="100">100%</option> -->
+      </select>
+    </div>
+    
+    <!-- Image Upload Section -->
+    <img id="uploadedImage" src="" alt="Uploaded face" style="display: none;" />
+
+    <!-- Buttons -->
+    <div class="btns">
+      <button onclick="startCamera()"><i class="fas fa-video"></i> Start Camera</button>
+      <label for="imageUpload"><i class="fas fa-image"></i> Upload Image</label>
+      <input type="file" accept="image/*" id="imageUpload" onchange="showImage(event)">
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('camera');
+    const uploadedImage = document.getElementById('uploadedImage');
+
+    function startCamera() {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          video.srcObject = stream;
+          video.style.display = 'block';
+          uploadedImage.style.display = 'none';
+        })
+        .catch(err => {
+          alert("Could not access camera: " + err);
+        });
+    }
+
+    function showImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        video.style.display = 'none';
+        uploadedImage.src = URL.createObjectURL(file);
+        uploadedImage.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>

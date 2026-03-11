@@ -1,0 +1,36 @@
+# Large model weights
+*.h5
+*.pt
+*.bin
+*.pkl
+
+# Videos
+*.avi
+*.mp4
+*.mov
+
+# Archives
+*.zip
+
+# Generated outputs
+people_counter/output/
+people_counter/result/
+people_counter/videos/
+people_counter/age_vggclf.h5
+people_counter/vggclf.h5
+
+# Root level
+output.avi
+Project.zip
+
+# Personal docs
+*.docx
+
+# Jupyter noise
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
